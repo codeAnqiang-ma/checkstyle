@@ -141,6 +141,14 @@ public class JavadocPackageCheckTest
     }
 
     @Test
+    public void testModuleInfo() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+            getNonCompilablePath("moduleinfo" + File.separator + "module-info.java"),
+            expected);
+    }
+
+    @Test
     public void testWithFileWithoutParent() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
