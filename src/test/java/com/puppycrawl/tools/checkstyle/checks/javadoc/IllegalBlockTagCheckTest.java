@@ -137,6 +137,16 @@ public class IllegalBlockTagCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testModifierBeforeAnnotation() throws Exception {
+        final String[] expected = {
+            "18:8: " + getCheckMessage(MSG_ILLEGAL_PATTERN, "todo"),
+            "26:12: " + getCheckMessage(MSG_ILLEGAL_PATTERN, "todo"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputIllegalBlockTagModifierBeforeAnnotation.java"), expected);
+    }
+
+    @Test
     public void testInlineTagContent() throws Exception {
         final String[] expected = {
             "18:8: " + getCheckMessage(MSG_ILLEGAL_PATTERN, "todo"),

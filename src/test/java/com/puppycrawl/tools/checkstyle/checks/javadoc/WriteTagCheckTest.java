@@ -97,6 +97,25 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testMethodModifierBeforeAnnotation() throws Exception {
+        final String[] expected = {
+            "18:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
+        };
+        verifyWithInlineConfigParserTwice(
+                getPath("InputWriteTagMethodModifierBeforeAnnotation.java"), expected);
+    }
+
+    @Test
+    public void testEnumConstantWithoutJavadoc() throws Exception {
+        final String[] expected = {
+            "19:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
+            "27:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
+        };
+        verifyWithInlineConfigParserTwice(
+                getPath("InputWriteTagEnumConstantWithoutJavadoc.java"), expected);
+    }
+
+    @Test
     public void testInterface() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParserTwice(
